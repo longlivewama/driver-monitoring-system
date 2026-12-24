@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block head %}<script src="/static/settings.js" defer></script>{% endblock %}
+{% block main %}
+<h1>Settings</h1>
+{% if saved %}<p class="good" role="status">Saved.</p>{% endif %}
+<section class="narrow">
+  <h2>Email alerts</h2>
+  {% if not server %}<p class="note"><b>Practice mode:</b> no mail server is set, so emails are not sent. They are kept on this computer and you can read them below. To really send them, copy <code>.env.example</code> to <code>.env</code>, fill it in and start the app again.</p>{% endif %}
+  <form method="post" class="stack">
+    <label class="check"><input type="checkbox" name="mail_on" value="true"{% if user.mail_on %} checked{% endif %}> Send alerts to {{ user.email }}</label>
+    <fieldset><legend>Send an email for</legend>
+      {% for kind, rule in RULES.items() if rule.email %}<label class="check"><input type="checkbox" name="kinds" value="{{ kind }}"{% if kind in chosen %} checked{% endif %}> {{ rule.title }}</label>{% endfor %}
+    </fieldset>
+    <p class="soft small">Drowsiness (eyes closed for 3 seconds) only plays a sound. Sleeping (6 seconds) plays a loud alarm and also sends an email.</p>
+    <p class="soft small">A video sends one email with all of its alerts. The live camera sends at most one email for each kind every 5 minutes.</p>
+    <div class="row"><button class="main">Save</button><button type="button" id="test">Send a test email</button></div>
+    <p id="result" role="status"></p>
+  </form>
+</section>
+{% if mails %}
+<section>
+  <h2>Last emails</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Date</th><th>Subject</th><th>Result</th></tr></thead>
+    <tbody>{% for m in mails %}<tr><td>{{ m.created_at|when }}</td><td class="name"><a href="/settings/mails/{{ m.id }}">{{ m.subject }}</a></td><td>{{ "Kept here, not sent" if m.error == "practice" else "Not sent. " ~ m.error if m.error else "Sent" }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endif %}
+{% endblock %}

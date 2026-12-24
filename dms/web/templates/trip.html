@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}{{ trip.name }}{% endblock %}
+{% block head %}<script type="module" src="/static/trip.js"></script>{% endblock %}
+{% block main %}
+<p><a href="/">Back to trips</a></p>
+<div class="head">
+  <div>
+    <h1>{{ trip.name }}</h1>
+    <p class="soft">{{ trip.created_at|when }}{% if trip.status == "done" %} · {{ trip.seconds|clock }} long · {{ alerts|length }} alert{{ "" if alerts|length == 1 else "s" }}{% endif %}</p>
+  </div>
+  <button class="danger" id="ask">Delete</button>
+</div>
+<dialog id="sure" aria-labelledby="sure-title">
+  <h2 id="sure-title">Delete this trip?</h2>
+  <p>The {{ "video, the " if trip.file }}alerts and the pictures are erased from this computer. This cannot be undone.</p>
+  <div class="row end">
+    <button id="keep">Keep it</button>
+    <form method="post" action="/trips/{{ trip.id }}/delete"><button class="danger">Delete</button></form>
+  </div>
+</dialog>
+
+{% if trip.status in ("queued", "working") and trip.source == "upload" %}
+<section class="wait" id="wait" data-trip="{{ trip.id }}" aria-live="polite">
+  <h2>Checking the video</h2>
+  <div class="progress"><progress max="1" value="{{ trip.progress }}" aria-label="Checking"></progress><span></span></div>
+  <p class="soft">You can leave this page. The work goes on.</p>
+</section>
+{% elif trip.status == "working" %}
+<section class="wait"><h2>This live session is still running</h2><p class="soft">Its alerts show up here when it ends.</p></section>
+{% elif trip.status == "failed" %}
+<section><p class="error" role="alert">This video could not be checked. {{ trip.error }}</p><p>Try another file, or save it as MP4 first.</p></section>
+{% else %}
+{% if trip.file %}
+<section class="player" id="player" data-trip="{{ trip.id }}">
+  <div class="screen"><video src="/trips/{{ trip.id }}/video" controls playsinline preload="metadata"></video><div class="boxes" aria-hidden="true"></div></div>
+  <label class="check"><input type="checkbox" id="show" checked> Show boxes on the video</label>
+</section>
+{% endif %}
+{% if alerts %}
+<section>
+  <h2>When it happened</h2>
+  <div class="lanes" data-seconds="{{ trip.seconds }}">
+    {% for kind in kinds %}
+    <div class="lane"><span class="label">{{ RULES[kind].title }}</span><div class="track">
+      {% for a in alerts if a.kind == kind %}
+      <button class="mark" data-start="{{ a.start }}" data-end="{{ a.end }}" aria-label="{{ RULES[kind].title }} at {{ a.start|clock }}" title="{{ a.start|clock }} to {{ a.end|clock }}"></button>
+      {% endfor %}
+    </div></div>
+    {% endfor %}
+    <div class="lane axis"><span class="label"></span><div class="track"><span>0:00</span><span>{{ (trip.seconds / 2)|clock }}</span><span>{{ trip.seconds|clock }}</span></div></div>
+  </div>
+</section>
+<section>
+  <h2>Alerts</h2>
+  <ol class="cards">
+    {% for a in alerts %}
+    <li>
+      {% if trip.file %}<button class="shot" data-start="{{ a.start }}" aria-label="Play {{ RULES[a.kind].title|lower }} at {{ a.start|clock }}"><img src="/shots/{{ a.id }}.jpg" alt="" loading="lazy"></button>
+      {% else %}<img src="/shots/{{ a.id }}.jpg" alt="The driver during this alert" loading="lazy">{% endif %}
+      <strong>{{ RULES[a.kind].title }}</strong><span class="soft">{{ a.start|clock }} to {{ a.end|clock }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% else %}
+<section class="empty"><h2>No alerts</h2><p>Nothing lasted long enough to be an alert on this trip.</p></section>
+{% endif %}
+{% endif %}
+{% endblock %}

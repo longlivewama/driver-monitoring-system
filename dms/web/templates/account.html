@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ "Create account" if new else "Sign in" }}{% endblock %}
+{% block main %}
+<section class="account">
+  <img src="/static/icon.svg" alt="" width="48" height="48">
+  <h1>{{ "Create your account" if new else "Sign in" }}</h1>
+  <p class="soft">{{ "Your videos are kept on this computer only." if new else "Driver Monitoring" }}</p>
+  <form method="post" class="stack">
+    {% if error %}<p class="error" role="alert" id="problem">{{ error }}</p>{% endif %}
+    <label>Email
+      <input name="email" type="email" autocomplete="username" required value="{{ email or '' }}"{% if error %} aria-describedby="problem"{% else %} autofocus{% endif %}></label>
+    <label>Password
+      <input name="password" type="password" required {% if new %}minlength="8" autocomplete="new-password" aria-describedby="rule"{% else %}autocomplete="current-password"{% endif %}{% if error %} autofocus{% endif %}></label>
+    {% if new %}<p class="soft small" id="rule">At least 8 characters.</p>{% endif %}
+    <button class="main">{{ "Create account" if new else "Sign in" }}</button>
+  </form>
+  {% if new %}<p>Already have an account? <a href="/login">Sign in</a></p>
+  {% else %}<p>New here? <a href="/signup">Create an account</a></p>{% endif %}
+</section>
+{% endblock %}

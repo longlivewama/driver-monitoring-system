@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{% block title %}{% endblock %} · Driver Monitoring</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% if user %}
+<header class="bar">
+  <a class="brand" href="/"><img src="/static/icon.svg" alt="" width="28" height="28">Driver Monitoring</a>
+  <nav aria-label="Main">
+    {% for path, label in [("/", "Trips"), ("/live", "Live camera"), ("/alerts", "Alerts"), ("/settings", "Settings")] %}
+    <a href="{{ path }}"{% if request.url.path == path or (path == "/" and request.url.path.startswith("/trips")) %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  <form class="who" method="post" action="/logout"><span title="{{ user.email }}">{{ user.email }}</span><button class="quiet">Sign out</button></form>
+</header>
+{% endif %}
+<main id="main" tabindex="-1">{% block main %}{% endblock %}</main>
+<footer>Alerts can be wrong or late. Do not rely on them for safety.</footer>
+</body>
+</html>

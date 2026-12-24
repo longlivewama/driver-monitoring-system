@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Alerts{% endblock %}
+{% block main %}
+<h1>Alerts</h1>
+<nav class="filters" aria-label="Kind of alert">
+  <a href="/alerts"{% if not kind %} aria-current="true"{% endif %}>All {{ totals.values()|sum }}</a>
+  {% for k, rule in RULES.items() %}<a href="/alerts?kind={{ k }}"{% if kind == k %} aria-current="true"{% endif %}>{{ rule.title }} {{ totals[k] }}</a>{% endfor %}
+</nav>
+{% if alerts %}
+<ol class="cards">
+  {% for a in alerts %}
+  <li>
+    <a class="shot" href="/trips/{{ a.trip_id }}{% if a.source == 'upload' %}#t={{ a.start|round(1) }}{% endif %}" aria-label="Open {{ RULES[a.kind].title|lower }} in {{ a.name }}"><img src="/shots/{{ a.id }}.jpg" alt="" loading="lazy"></a>
+    <strong>{{ RULES[a.kind].title }}</strong><span class="soft">{{ a.name }}, at {{ a.start|clock }}</span><span class="soft">{{ a.created_at|when }}</span>
+  </li>
+  {% endfor %}
+</ol>
+{% if alerts|length == 200 %}<p class="soft">These are the newest 200. Open a trip to see all of its alerts.</p>{% endif %}
+{% else %}
+<section class="empty"><h2>Nothing here</h2><p>{% if kind %}No {{ RULES[kind].title|lower }} alerts so far.{% else %}Check a video or start the camera, and the alerts will be listed here.{% endif %}</p></section>
+{% endif %}
+{% endblock %}

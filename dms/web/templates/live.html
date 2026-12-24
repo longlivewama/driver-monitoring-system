@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Live camera{% endblock %}
+{% block head %}<script type="module" src="/static/live.js"></script>{% endblock %}
+{% block main %}
+<h1>Live camera</h1>
+<div class="live" id="live" data-fps="{{ fps }}">
+  <div>
+    <div class="screen dark"><video muted playsinline></video><div class="boxes" aria-hidden="true"></div>
+      <p class="hint">Point the camera at the driver, with the face and chest visible.</p>
+      <p class="warning" role="alert" hidden></p></div>
+    <div class="row">
+      <button class="main" id="start">Start</button>
+      <label class="check"><input type="checkbox" id="sound" checked> Sound</label>
+      <span class="soft" id="clock" aria-live="off"></span>
+    </div>
+    <p class="soft small" id="sees"></p>
+    <p class="error" id="problem" role="alert" hidden></p>
+    <p class="soft small">The pictures go only to this computer. The video is not saved, only one picture for each alert.</p>
+  </div>
+  <aside>
+    <h2>Now</h2>
+    <p class="soft small">The line under each name fills up before an alert.</p>
+    <ul class="states">{% for kind, rule in RULES.items() %}<li data-kind="{{ kind }}"><span>{{ rule.title }}</span><b>–</b></li>{% endfor %}</ul>
+    <h2>This session</h2>
+    <ol class="log" id="log"><li class="soft">No alerts yet.</li></ol>
+  </aside>
+</div>
+{% endblock %}

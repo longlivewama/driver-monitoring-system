@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Email{% endblock %}
+{% block main %}
+<p><a href="/settings">Back to Settings</a></p>
+<h1>{{ mail.subject }}</h1>
+{% if copy %}
+<p class="soft">To {{ copy["To"] }} · From {{ copy["From"] }} · {{ mail.created_at|when }}</p>
+<p class="mail">{{ text }}</p>
+{% if picture %}<img class="mail-picture" src="/settings/mails/{{ mail.id }}/picture" alt="The picture attached to this email">{% endif %}
+{% else %}
+<p class="note">There is no copy of this email. It is erased when its trip is deleted.</p>
+{% endif %}
+{% endblock %}

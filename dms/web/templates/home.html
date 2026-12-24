@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Trips{% endblock %}
+{% block head %}<script src="/static/home.js" defer></script>{% endblock %}
+{% block main %}
+<h1>Trips</h1>
+<section class="drop" id="drop">
+  <div>
+    <h2>Check a video</h2>
+    <p class="soft">The camera should face the driver, with the face and chest visible. Up to 1 GB.</p>
+  </div>
+  <div class="row">
+    <input class="hidden-file" type="file" id="file" accept="{{ types }},video/*">
+    <label class="button main" for="file">Choose a video</label>
+    <a class="button" href="/live">Use the camera</a>
+  </div>
+  <div class="progress" id="sending" hidden><progress max="1" value="0" aria-label="Upload"></progress><span></span></div>
+  <p class="error" id="problem" role="alert" hidden></p>
+</section>
+
+{% if trips %}
+<section>
+  <h2>All alerts so far</h2>
+  <dl class="totals">
+    {% for kind, rule in RULES.items() %}
+    <div><dt><a href="/alerts?kind={{ kind }}">{{ rule.title }}</a></dt><dd>{{ totals[kind] }}</dd></div>
+    {% endfor %}
+  </dl>
+</section>
+<section>
+  <h2>Your trips</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Name</th><th>Date</th><th class="num">Length</th><th class="num">Alerts</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for trip in trips %}
+    <tr>
+      <td class="name"><a href="/trips/{{ trip.id }}">{{ trip.name }}</a></td>
+      <td>{{ trip.created_at|when }}</td>
+      <td class="num">{{ trip.seconds|clock if trip.status == "done" else "–" }}</td>
+      <td class="num">{{ trip.found }}</td>
+      <td{% if trip.status in ("queued", "working") and trip.source == "upload" %} data-watch="{{ trip.id }}"{% endif %}>
+        {{ {"queued": "Waiting", "working": "Live now" if trip.source == "live" else "Checking", "done": "Done", "failed": "Failed"}[trip.status] }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+{% else %}
+<section class="empty">
+  <h2>No trips yet</h2>
+  <p>Choose a video above. You will get a list of alerts with the time and a picture of each one.</p>
+  <p>The app looks for {% for rule in RULES.values() %}{{ rule.title|lower }}{{ " and " if loop.revindex == 2 else ", " if not loop.last }}{% endfor %}.</p>
+</section>
+{% endif %}
+{% endblock %}

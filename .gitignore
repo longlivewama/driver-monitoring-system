@@ -1,0 +1,14 @@
+# private
+.env
+data/
+# other people's videos: for local testing only
+test_videos/*
+!test_videos/own/
+test_videos/own/*
+!test_videos/own/README.md
+results/
+# this computer
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
