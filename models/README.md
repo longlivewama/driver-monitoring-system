@@ -1,7 +1,7 @@
 # Models
 
-The three `.pt` weight files are shared separately and are not in the repository. Put them in this
-folder.
+The three `.pt` weight files are not in the repository.
+[Download them from Google Drive](https://drive.google.com/drive/folders/1m_CDNmcMhtl82JzfTrHkCIH42u2JIMHq) and put them in this folder.
 
 | File | What it is | Used for | License |
 |---|---|---|---|

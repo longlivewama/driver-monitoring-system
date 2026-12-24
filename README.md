@@ -93,8 +93,8 @@ measurements are in [docs/RESULTS.md](docs/RESULTS.md).
 ## Getting started
 
 Needs Python 3.11 and the three trained weights (about 55 MB), which are not in the repository:
-`last.pt`, `behaviour_v3.pt` and `coco_yolo11s.pt`. Download them and put them in `models/` before
-starting the app (see [models/README.md](models/README.md)).
+`last.pt`, `behaviour_v3.pt` and `coco_yolo11s.pt`. [Download them from Google Drive](https://drive.google.com/drive/folders/1m_CDNmcMhtl82JzfTrHkCIH42u2JIMHq)
+and put them in `models/` before starting the app (see [models/README.md](models/README.md)).
 
 On Mac or Linux:
 
