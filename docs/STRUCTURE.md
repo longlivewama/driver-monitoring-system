@@ -3,6 +3,7 @@
 ```
 driver_monitoring/
 ├── README.md               what it does, how to start it
+├── System_Design.pdf       architecture, flows, database, results
 ├── LICENSE                 AGPL-3.0
 ├── requirements.txt        Python packages
 ├── .env.example            email settings to copy to .env
@@ -38,8 +39,7 @@ driver_monitoring/
 │   ├── demo.py             makes results/demo.mp4
 │   └── colab_train_behaviour.py   how behaviour_v3.pt was trained
 └── docs/
-    ├── System_Design.pdf   architecture, flows, database, results
-    ├── system_design.html  source of the PDF
+    ├── system_design.html  source of System_Design.pdf
     ├── RESULTS.md          measurements and open points
     ├── HOW_IT_WORKS.md     pipeline, rules, MediaPipe, quantization
     ├── DATASETS.md         every dataset and training run
