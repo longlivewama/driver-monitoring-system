@@ -57,38 +57,11 @@ can send it by email.
 An alert ends after 3 quiet seconds. Sounds play on the live camera page, and emails are sent only
 if you turn them on in Settings.
 
+<img src="docs/images/drowsiness-levels.png" alt="Eyes closed for 3 seconds is drowsiness, for 6 seconds is sleeping" width="900">
+
 ## Architecture
 
-```mermaid
-flowchart TB
-    UI["Browser<br/>trips, live camera, alerts, settings"]
-    subgraph WEB["dms/web (FastAPI)"]
-        R["Routes, sign-in, protection"]
-    end
-    subgraph PIPE["dms/pipeline"]
-        V["video.py<br/>queue of uploaded videos"]
-        L["live.py<br/>camera sessions"]
-        C["recorder.py<br/>pictures in, alerts out"]
-    end
-    subgraph VIS["dms/vision"]
-        D["detector.py<br/>what is in the picture"]
-        U["rules.py<br/>did it last long enough?"]
-    end
-    subgraph SRV["dms/services"]
-        S[("store.py<br/>SQLite")]
-        M["mailer.py<br/>email"]
-    end
-    UI <--> R
-    R -->|video file| V
-    R -->|camera pictures| L
-    V --> C
-    L --> C
-    C --> D
-    C --> U
-    C --> S
-    V --> M
-    L --> M
-```
+<img src="docs/images/architecture.png" alt="The browser talks to web, web uses the pipeline, the pipeline uses vision; services keep the data and send emails" width="900">
 
 | Layer | Folder | Job |
 |---|---|---|
@@ -101,26 +74,17 @@ The models only say **what is in a picture**. The rules alone decide **what is a
 threshold is in one file, [`rules.py`](dms/vision/rules.py), and can be changed without touching the
 models.
 
+### Data
+
+A user has sign-in sessions, emails and trips; a trip has alerts. Videos and pictures are files in `data/`.
+
+<img src="docs/images/database.png" alt="Database tables: users, sessions, mails, trips and alerts" width="900">
+
 ## Pipeline
 
 From a camera or a video to the final result:
 
-```mermaid
-flowchart TD
-    A["Live camera or uploaded video"] --> B["Take 5 pictures a second"]
-    B --> S1["1. COCO YOLO11s on the whole picture<br/>driver, phone, cup, bottle"]
-    S1 --> S2["2. last.pt on the whole picture<br/>seatbelt"]
-    S2 --> S3["3. behaviour_v3.pt on the whole picture<br/>smoking"]
-    S3 --> S4["4. COCO YOLO11s zoomed on the driver<br/>phone, from closer"]
-    S4 --> S5["5. last.pt on the enlarged head<br/>closed eyes"]
-    S5 --> S6["6. MediaPipe on the enlarged head<br/>head direction, eyelids"]
-    S6 --> E{"Rules: seen in enough of<br/>the last few seconds?"}
-    E -->|not yet| B
-    E -->|yes| F["Alert: save its time,<br/>confidence and picture"]
-    F --> G["Live: warning on screen and sound"]
-    F --> H["Video: boxes and a timeline"]
-    F --> I["Email"]
-```
+<img src="docs/images/frame-to-alert.png" alt="One picture goes through six looks, then the rules, and may become an alert" width="900">
 
 1. **Input.** The browser sends camera pictures one at a time, or you upload a video (up to 1 GB).
 2. **Sampling.** Five pictures a second are enough for behaviour that lasts seconds.
@@ -131,6 +95,14 @@ flowchart TD
    "smoking".
 5. **Rules.** Each behaviour keeps a short history, so one wrong picture does nothing.
 6. **Result.** The alert is saved with a boxed picture, shown on the page, and emailed if wanted.
+
+### An uploaded video
+
+<img src="docs/images/video-flow.png" alt="Upload, queue, check at 5 pictures a second, then show the trip" width="900">
+
+### The live camera
+
+<img src="docs/images/live-flow.png" alt="The browser sends one picture, gets boxes and alerts back, then sends the next" width="900">
 
 ### Why several models
 

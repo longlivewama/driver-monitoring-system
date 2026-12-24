@@ -52,23 +52,7 @@ videos, pictures), `test_videos/`, `results/` and `.env`.
 
 ## How the code flows
 
-```mermaid
-flowchart TD
-    B[Browser] -->|upload| T[web/routes/trips.py]
-    B -->|one picture, 5 times a second| L[web/routes/live.py]
-    T -->|trip in the queue| E[pipeline/engine.py]
-    E --> V[pipeline/video.py]
-    L --> S[pipeline/live.py]
-    V -->|frames| R[pipeline/recorder.py]
-    S -->|frames| R
-    R -->|1. what is in the frame| D[vision/detector.py]
-    R -->|2. is it an alert| U[vision/rules.py]
-    R -->|3. save| DB[services/store.py]
-    V --> M[services/mailer.py]
-    S --> M
-    S -->|alerts| J[web/static/live.js]
-    J -->|warning on screen and sound| B
-```
+<img src="images/architecture.png" alt="The browser talks to web, web uses the pipeline, the pipeline uses vision; services keep the data and send emails" width="900">
 
 Both ways in, video and camera, meet in `recorder.py`. From there on everything is the same.
 

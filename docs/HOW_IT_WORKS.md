@@ -73,13 +73,9 @@ for each picture, 5 times a second:
 ```
 
 ## Closed eyes: two levels
-```mermaid
-flowchart LR
-    A[Eyes closed] -->|3 seconds| D[Drowsiness<br/>warning sound]
-    D -->|3 more seconds| S[Sleeping<br/>loud alarm + email]
-    D -->|eyes open for a while| E[Alert ends]
-    S -->|eyes open for a while| E
-```
+<img src="images/drowsiness-levels.png" alt="Eyes closed for 3 seconds is drowsiness, for 6 seconds is sleeping" width="900">
+
+An alert ends when the eyes stay open for a while.
 
 | Level | Eyes closed for | On the live page | Email |
 |---|---|---|---|
