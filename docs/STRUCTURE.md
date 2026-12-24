@@ -29,7 +29,7 @@ driver_monitoring/
 │       ├── templates/      HTML pages
 │       └── static/         CSS, JavaScript, icon
 │
-├── models/                 the model files, see models/README.md
+├── models/                 model files (.pt downloaded separately), see its README
 ├── tests/                  automatic tests, no model needed
 ├── tools/
 │   ├── score_alerts.py     alerts against what really happens in the clips

@@ -1,5 +1,8 @@
 # Models
 
+The three `.pt` weight files are shared separately and are not in the repository. Put them in this
+folder.
+
 | File | What it is | Used for | License |
 |---|---|---|---|
 | `last.pt` | YOLO11s trained for this project on 8 classes (`classes.yaml`) | seatbelt, closed eyes | AGPL-3.0 |

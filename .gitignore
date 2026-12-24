@@ -7,6 +7,8 @@ test_videos/*
 test_videos/own/*
 !test_videos/own/README.md
 results/
+# trained weights are shared separately, see models/README.md
+models/*.pt
 # this computer
 .venv/
 __pycache__/
