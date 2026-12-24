@@ -57,8 +57,6 @@ can send it by email.
 An alert ends after 3 quiet seconds. Sounds play on the live camera page, and emails are sent only
 if you turn them on in Settings.
 
-<img src="docs/images/drowsiness-levels.png" alt="Eyes closed for 3 seconds is drowsiness, for 6 seconds is sleeping" width="900">
-
 ## Architecture
 
 <img src="docs/images/architecture.png" alt="The browser talks to web, web uses the pipeline, the pipeline uses vision; services keep the data and send emails" width="900">
@@ -73,12 +71,6 @@ if you turn them on in Settings.
 The models only say **what is in a picture**. The rules alone decide **what is an alert**, so every
 threshold is in one file, [`rules.py`](dms/vision/rules.py), and can be changed without touching the
 models.
-
-### Data
-
-A user has sign-in sessions, emails and trips; a trip has alerts. Videos and pictures are files in `data/`.
-
-<img src="docs/images/database.png" alt="Database tables: users, sessions, mails, trips and alerts" width="900">
 
 ## Pipeline
 
@@ -100,9 +92,8 @@ From a camera or a video to the final result:
 
 <img src="docs/images/video-flow.png" alt="Upload, queue, check at 5 pictures a second, then show the trip" width="900">
 
-### The live camera
-
-<img src="docs/images/live-flow.png" alt="The browser sends one picture, gets boxes and alerts back, then sends the next" width="900">
+The live camera works the same way, one picture at a time: the browser sends it, gets the boxes and
+alerts back, then sends the next.
 
 ### Why several models
 
@@ -180,9 +171,6 @@ were tuned on these same clips, so expect lower numbers on new video. The full m
 
 ### Get an email with a picture
 <img src="docs/images/email.jpg" alt="An alert email with the list of alerts and a picture" width="900">
-
-### See all trips at a glance
-<img src="docs/images/home.jpg" alt="The trips page with alert totals" width="900">
 
 ## Getting started
 
